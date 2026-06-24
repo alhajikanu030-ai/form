@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Application Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 500px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4facfe;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #007bff;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .loading {
+      color: orange;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Application Form</h2>
+
+  <form id="studentForm">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="fullName" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="text" name="phone">
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <select name="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Course</label>
+      <input type="text" name="course">
+    </div>
+
+    <div class="form-group">
+      <label>Address</label>
+      <textarea name="address" rows="3"></textarea>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit Application</button>
+  </form>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+const form = document.getElementById("studentForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  message.textContent = "Submitting...";
+  message.className = "message loading";
+  button.disabled = true;
+
+  fetch("https://script.google.com/macros/s/AKfycbyzYQsQXcQFBbhlZ1Vqsr2lPK-SfcYlVvxw_eQINZOT5zfS4QwmZheq0v6TciifDBQZ/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    message.textContent = "✅ Application submitted successfully!";
+    message.className = "message success";
+    form.reset();
+  })
+  .catch(err => {
+    message.textContent = "❌ Submission failed. Try again.";
+    message.className = "message error";
+  })
+  .finally(() => {
+    button.disabled = false;
+  });
+});
+</script>
+
+</body>
+</html>
